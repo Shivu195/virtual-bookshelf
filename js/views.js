@@ -257,7 +257,7 @@ function vAll() {
   $('q').value = q;
   $('case').innerHTML = '<div class="shelf wall" id="wall"></div>';
   fill();
-  if (want) new Image().src = 'cats/wave.webp';
+  if (want) new Image().src = 'images/cats/wave.webp';
   want
     ? spread(
         `<h2>What is waiting</h2>${stick([base.length, 'books waiting'], [new Set(base.map((b) => b.a)).size, 'authors'], [new Set(base.map((b) => b.g).filter(Boolean)).size, 'genres'])}${bars(count(base, (b) => b.a).slice(0, 14), 'Authors', '150px', 'a')}${upd()}</p>`,

@@ -38,7 +38,7 @@ const face = (b, h, el = 'button') => {
   if (!b.c)
     return `<${el} class="cv txt" ${d} style="--c:${col(b)};color:${ink(b)};height:${h};width:calc(${h}*.67)"><b>${esc(short(b.t))}</b><span>${esc(b.a)}</span>${b.u ? `<img src="${esc(b.u)}" alt="" loading="lazy">` : ''}</${el}>`;
   const [s, x, y, w] = b.c.map(Number);
-  return `<${el} class="cv" ${d} style="--c:${col(b)};--z:calc(${h}/264);height:${h};width:calc(var(--z)*${w});background-image:url(covers/${D.id}-${s}.webp);background-size:calc(var(--z)*1800) calc(var(--z)*2112);background-position:calc(var(--z)*-${x}) calc(var(--z)*-${y})"></${el}>`;
+  return `<${el} class="cv" ${d} style="--c:${col(b)};--z:calc(${h}/264);height:${h};width:calc(var(--z)*${w});background-image:url(images/covers/${D.id}-${s}.webp);background-size:calc(var(--z)*1800) calc(var(--z)*2112);background-position:calc(var(--z)*-${x}) calc(var(--z)*-${y})"></${el}>`;
 };
 const spine = (b) =>
   `<button class="sp f${b.k % 3}" data-n="${b.n}" aria-label="${esc(b.t)} by ${esc(b.a)}" title="${esc(b.t)}, ${esc(b.a)}" style="--c:${col(b)};--k:${ink(b)};--w:${22 + ((b.k >>> 3) % 17)}px;--t:calc(var(--ch) - ${(b.k >>> 7) % 26}px)"><span>${esc(short(b.t))}</span></button>`;

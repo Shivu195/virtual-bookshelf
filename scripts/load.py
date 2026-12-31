@@ -4,7 +4,7 @@
 
 It reads three public things: the shelf widget Goodreads offers for blogs (at most 100 books a request, so several
 sort orders are combined), the Year in Books pages (which year each book was read), and the cover images.
-It writes data/<id>.json, data/profiles.json and covers/<id>-N.webp. Genres come from genres.json, next to this file.
+It writes data/<id>.json, data/profiles.json and images/covers/<id>-N.webp. Genres come from genres.json, next to this file.
 
 --offline  rebuild from the last download, for example after adding genres to genres.json
 --touch    save the new time even when nothing changed
@@ -25,8 +25,10 @@ if not re.fullmatch(r'\d{1,12}', user):
     raise SystemExit('The id must be digits only')
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, '..', 'site')
+COVERS = os.path.join(SITE, 'covers')
 if not os.path.isdir(SITE):
     SITE = os.path.join(HERE, '..')
+    COVERS = os.path.join(SITE, 'images', 'covers')
 RAW = f'{HERE}/raw-{user}.json'
 CC = '/tmp/covercache'
 os.makedirs(CC, exist_ok=True)
@@ -281,11 +283,11 @@ for b, im in zip(books, ims):
 
     r, g, bl = pal[(i := max(cnt, key=score)[1]) * 3 : i * 3 + 3]
     b['h'] = '#%02x%02x%02x' % (r, g, bl)
-for f in os.listdir(f'{SITE}/covers'):
+for f in os.listdir(f'{COVERS}'):
     if f.startswith(user + '-'):
-        os.remove(f'{SITE}/covers/{f}')
+        os.remove(f'{COVERS}/{f}')
 for n, s in enumerate(sheets):
-    s.save(f'{SITE}/covers/{user}-{n}.webp', quality=80, method=5)
+    s.save(f'{COVERS}/{user}-{n}.webp', quality=80, method=5)
 rows = []
 for b in books:
     k = b['i'] or 'r' + b['rv']

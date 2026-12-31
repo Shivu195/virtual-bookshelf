@@ -1,7 +1,7 @@
 // The five cats: looking around, blinking, tail flicks and speech bubbles.
 
 const cat = (id, cls, name, n = 6) =>
-  `<button class="cat ${cls}" data-cat="${id}" aria-label="${name}" style="--n:${n}">${[...Array(n)].map((_, i) => `<i style="background-image:url(cats/${id}.webp);background-position:${n > 1 ? (i * 100) / (n - 1) : 0}% 0"${i == (n > 5 ? 2 : 0) ? ' class="on"' : ''}></i>`).join('')}</button>`;
+  `<button class="cat ${cls}" data-cat="${id}" aria-label="${name}" style="--n:${n}">${[...Array(n)].map((_, i) => `<i style="background-image:url(images/cats/${id}.webp);background-position:${n > 1 ? (i * 100) / (n - 1) : 0}% 0"${i == (n > 5 ? 2 : 0) ? ' class="on"' : ''}></i>`).join('')}</button>`;
 $('top').innerHTML =
   cat('tuxedo', 'hang', 'Maxwell, a black and white tuxedo cat', 8) +
   cat('tortie', 'sitT', 'Maya, a tortoiseshell cat') +
