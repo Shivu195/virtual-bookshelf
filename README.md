@@ -10,7 +10,7 @@ Goodreads doesn't share reading dates or page counts that way. To see your years
 
 ## What's in here
 
-It is a plain web page with no build step.
+Built with **HTML**, **CSS** and **JavaScript**, with no frameworks. A **Python** script, kept outside this project, refreshes the book list from Goodreads each night.
 
 - `index.html` is the page itself.
 - `css/style.css` is how everything looks.
