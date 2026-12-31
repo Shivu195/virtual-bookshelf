@@ -12,7 +12,9 @@ Goodreads doesn't share reading dates or page counts that way. To see your years
 
 It is a plain web page with no build step.
 
-- `index.html` is the whole page.
+- `index.html` is the page itself.
+- `css/style.css` is how everything looks.
+- `js/` is how everything works, one file per job: `books.js`, `cats.js`, `views.js` (the four tabs and the journal), `choose.js` (Moh picks a book), `profile.js` and `visitor.js` (loading a shelf), with `base.js` first and `start.js` last.
 - `data/` holds the book list, and `covers/` the cover images.
 - `cats/`, `wood/` and `pictures/` hold the artwork.
 
