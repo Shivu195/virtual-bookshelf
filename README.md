@@ -1,0 +1,28 @@
+# Shivani's virtual bookshelf
+
+A storybook bookcase that shows the books on a public Goodreads profile: this year's reading, the past ten years, every book, and the want-to-read list. Five cats live on it. Hover over or tap one to meet them, or let Moh pick the next read.
+
+It is a plain web page with no build step. To run it on your computer:
+
+```
+python3 -m http.server
+```
+
+Then open http://localhost:8000.
+
+- `index.html` is the whole page.
+- `data/` holds the book list, and `covers/` the cover images.
+- `cats/`, `wood/` and `pictures/` hold the artwork.
+
+## Copyright and credits
+
+This is a personal website, made just for fun. It is not for sale, runs no ads, and makes no money. I don't intend to steal anybody's work or take credit for it.
+
+- **Book covers** belong to their publishers, authors and artists. They appear here only to show which books I have read or want to read.
+- **Book titles, page counts, average ratings and other book details** come from public pages on Goodreads. This site is not connected to, sponsored by or endorsed by Goodreads or Amazon.
+- **The wallpaper, bookcase, carpet, cats and stickers** are original artwork, made for this site with Claude.
+- **All other names and trademarks** belong to their owners.
+
+Please don't reuse the covers from this repository. I don't own them, so I can't give permission.
+
+**Is something here yours?** If you would like it credited differently or taken down, please [open an issue](https://github.com/Shivu195/virtual-bookshelf/issues) and I will fix it or remove it promptly.
