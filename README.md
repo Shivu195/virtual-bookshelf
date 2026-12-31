@@ -8,27 +8,19 @@ Press **Change profile** and paste the link to your public Goodreads profile. Yo
 
 Goodreads doesn't share reading dates or page counts that way. To see your years too, add the file from Goodreads' [Export Library](https://www.goodreads.com/review/import). It never leaves your browser.
 
-## Run it
+## What's in here
 
-It is a plain web page with no build step. To run it on your computer:
-
-```
-python3 -m http.server
-```
-
-Then open http://localhost:8000.
+It is a plain web page with no build step.
 
 - `index.html` is the whole page.
 - `data/` holds the book list, and `covers/` the cover images.
 - `cats/`, `wood/` and `pictures/` hold the artwork.
 
-## License: free to enjoy, not to sell
+## All rights reserved
 
-Copyright 2026 Shivani. You are welcome to look around, learn from this project, and make your own version for fun. **You may not use it to make money.**
+Copyright 2026 Shivani. You are welcome to visit the website and load your own shelf there. Please don't copy, change, share or reuse the code or the artwork. This project has no open source license, and the full notice is [here](LICENSE.md).
 
-- **Code:** [PolyForm Noncommercial License 1.0.0](LICENSE.md). Use, change and share it for any noncommercial purpose, and keep the [notice](NOTICE.md) with it.
-- **Original artwork** (`cats/`, `pictures/` and `wood/`): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), with the full text [here](LICENSE-ARTWORK.txt). Credit Shivani with a link to this page, don't use it commercially, and share your changes under the same license.
-- **Not included:** the book covers in `covers/` and the book details in `data/`. They aren't mine to license. See below.
+To ask for permission, [open an issue](https://github.com/Shivu195/virtual-bookshelf/issues).
 
 ## Copyright and credits
 
