@@ -2,6 +2,14 @@
 
 A storybook bookcase that shows the books on a public Goodreads profile: this year's reading, the past ten years, every book, and the want-to-read list. Five cats live on it. Hover over or tap one to meet them, or let Moh pick the next read.
 
+## See your own shelf
+
+Press **Change profile** and paste the link to your public Goodreads profile. Your browser asks Goodreads' public shelf widget for your books, and the page shows them under your name. Nothing is sent to me or saved on a server: your shelf stays in your browser until you press "Back to Shivani's shelf".
+
+Goodreads doesn't share reading dates or page counts that way. To see your years too, add the file from Goodreads' [Export Library](https://www.goodreads.com/review/import). It never leaves your browser.
+
+## Run it
+
 It is a plain web page with no build step. To run it on your computer:
 
 ```
