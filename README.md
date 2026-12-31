@@ -22,6 +22,14 @@ Then open http://localhost:8000.
 - `data/` holds the book list, and `covers/` the cover images.
 - `cats/`, `wood/` and `pictures/` hold the artwork.
 
+## License: free to enjoy, not to sell
+
+Copyright 2026 Shivani. You are welcome to look around, learn from this project, and make your own version for fun. **You may not use it to make money.**
+
+- **Code:** [PolyForm Noncommercial License 1.0.0](LICENSE.md). Use, change and share it for any noncommercial purpose, and keep the [notice](NOTICE.md) with it.
+- **Original artwork** (`cats/`, `pictures/` and `wood/`): [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), with the full text [here](LICENSE-ARTWORK.txt). Credit Shivani with a link to this page, don't use it commercially, and share your changes under the same license.
+- **Not included:** the book covers in `covers/` and the book details in `data/`. They aren't mine to license. See below.
+
 ## Copyright and credits
 
 This is a personal website, made just for fun. It is not for sale, runs no ads, and makes no money. I don't intend to steal anybody's work or take credit for it.
