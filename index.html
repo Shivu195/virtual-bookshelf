@@ -115,11 +115,12 @@ dialog{border:0;border-radius:10px;padding:24px;background:url(wood/paper.webp) 
 @keyframes chat{from{opacity:0;transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){#chat{animation:none}}
 .acts{margin-left:auto}
 @media(max-width:600px){.acts{margin-left:0}.stk b{font-size:clamp(20px,6.5vw,27px)!important}}@media(max-width:350px){.tag span{font-size:0}.tag b{font-size:14px;margin:0}}
+.cv.txt{position:relative}.cv.txt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 /* die-cut stickers stuck into the journal */
 .stk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:0 clamp(10px,2vw,26px);text-align:center;line-height:1.15;color:var(--soft)}.stk>div{display:grid;grid-row:span 3;grid-template-rows:subgrid}.figs:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.stk i{align-self:end;width:100%;max-width:170px;margin:0 auto 12px;background:0 0/100% 100% no-repeat;filter:drop-shadow(1px 2px 1.5px #3a241473);transform:rotate(var(--t))}
 .stk>:nth-child(1){--t:-4deg}.stk>:nth-child(2){--t:2.5deg}.stk>:nth-child(3){--t:-2deg}.stk b{display:block;font:400 clamp(27px,3.2vw,40px)/1.05 "Young Serif",Georgia,serif;color:#0a4a35}
 .k-books{background-image:url(pictures/s-books.webp)!important;aspect-ratio:405/268}.k-star{background-image:url(pictures/s-star.webp)!important;aspect-ratio:391/266}.k-quill{background-image:url(pictures/s-quill.webp)!important;aspect-ratio:324/275}.k-genres{background-image:url(pictures/s-genres.webp)!important;aspect-ratio:440/244}.stk .k-open{background:url(pictures/s-open.webp) 0 0/800% 100%;aspect-ratio:366/275;animation:pages 1.2s steps(8,jump-none) infinite}.rest .k-open{animation-play-state:paused}
-.acts,#load{display:none!important}</style></head><body>
+#load{max-width:600px;margin:4px 0 12px;padding:16px 20px 18px;border-radius:8px;background:url(wood/paper.webp) 0 0/512px;box-shadow:2px 4px 10px #3a241455}#load label{font-weight:700}#load .note{margin-top:8px}#load #more{display:block;margin-top:14px;padding-top:14px;border-top:1px solid #2b1c1433}#more input{display:block;margin-top:10px;padding:0;border:0;background:none;box-shadow:none;font-size:16px;width:100%}.acts{flex-wrap:wrap}.acts button{white-space:nowrap}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink" x="-2%" y="-20%" width="104%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".045 .09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
 <div class="wrap room">
 <header><h1 id="ttl">My virtual bookshelf</h1>
@@ -146,7 +147,7 @@ const raw=b=>/^#[0-9a-f]{6}$/i.test(b.h||'')?b.h:CLOTH[b.k%CLOTH.length],
 // bright covers become dyed cloth on the spine
 MUTE={},col=b=>MUTE[raw(b)]??=(h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255),M=Math.max(...c),m=Math.min(...c),l=(M+m)/2,k=M-m,s=k?k/(1-Math.abs(2*l-1)):0,f=s>.12?Math.min(.46,s*.72)/s:1,L=Math.min(.84,Math.max(.17,l)),q=(1-Math.abs(2*L-1))/((1-Math.abs(2*l-1))||1);return'#'+c.map(v=>Math.round(255*Math.min(1,Math.max(0,L+(v-l)*f*q))).toString(16).padStart(2,'0')).join('')})(raw(b)),ink=b=>lum(col(b))>140?'#1c0d08':'#fff8ee';
 const face=(b,h,el='button')=>{const a=`aria-label="${esc(b.t)} by ${esc(b.a)}" title="${esc(b.t)}"`,d=el=='button'?`data-n="${b.n}" ${a}`:'aria-hidden="true"';
- if(!b.c)return`<${el} class="cv txt" ${d} style="--c:${col(b)};color:${ink(b)};height:${h};width:calc(${h}*.67)"><b>${esc(short(b.t))}</b><span>${esc(b.a)}</span></${el}>`;
+ if(!b.c)return`<${el} class="cv txt" ${d} style="--c:${col(b)};color:${ink(b)};height:${h};width:calc(${h}*.67)"><b>${esc(short(b.t))}</b><span>${esc(b.a)}</span>${b.u?`<img src="${esc(b.u)}" alt="" loading="lazy">`:''}</${el}>`;
  const[s,x,y,w]=b.c.map(Number);return`<${el} class="cv" ${d} style="--c:${col(b)};--z:calc(${h}/264);height:${h};width:calc(var(--z)*${w});background-image:url(covers/${D.id}-${s}.webp);background-size:calc(var(--z)*1800) calc(var(--z)*2112);background-position:calc(var(--z)*-${x}) calc(var(--z)*-${y})"></${el}>`};
 const spine=b=>`<button class="sp f${b.k%3}" data-n="${b.n}" aria-label="${esc(b.t)} by ${esc(b.a)}" title="${esc(b.t)}, ${esc(b.a)}" style="--c:${col(b)};--k:${ink(b)};--w:${22+(b.k>>>3)%17}px;--t:calc(var(--ch) - ${(b.k>>>7)%26}px)"><span>${esc(short(b.t))}</span></button>`;
 // shelf labels: engraved brass plates
@@ -191,7 +192,7 @@ document.addEventListener('click',e=>{const c=e.target.closest('.cat');c?talk(c)
 document.addEventListener('focusin',e=>{const c=e.target.closest?.('.cat');if(c?.matches(':focus-visible'))talk(c);else if(!c)hush()});
 addEventListener('keydown',e=>{if(e.key=='Escape')hush()});addEventListener('resize',hush);
 // --- views
-const VIEWS={year:()=>String(yr),ten:()=>'Past 10 years',all:()=>'All books',want:()=>'Want to read'};
+const VIEWS={year:()=>D?.nodates?'Latest reads':String(yr),ten:()=>'Past 10 years',all:()=>'All books',want:()=>'Want to read'};
 const of=s=>B.filter(b=>b.s==s),inY=y=>B.filter(b=>b.y.includes(y)),NONE='Not sorted yet';
 const SORT={genre:[b=>b.g||NONE,(a,b)=>(a.g||'\uffff').localeCompare(b.g||'\uffff')||a.n-b.n],recent:[()=>'',(a,b)=>a.n-b.n],
  yr:[b=>b.y.length?String(Math.max(...b.y)):'Year unknown',(a,b)=>Math.max(0,...b.y)-Math.max(0,...a.y)||a.n-b.n],author:[b=>(last(b.a)[0]||'?').toUpperCase(),(a,b)=>last(a.a).localeCompare(last(b.a))||a.a.localeCompare(b.a)||a.n-b.n],
@@ -204,7 +205,8 @@ const stick=(...a)=>`<div class="stk">${a.filter(x=>+x[0]).map(([n,t])=>`<div><i
 setInterval(()=>$('fx').classList.toggle('rest'),4800);
 function draw(){hush();
  $('ttl').textContent=D?`${D.name||'My'}${D.name?'’s':''} virtual bookshelf`:'My virtual bookshelf';
- $('tabs').innerHTML=Object.keys(VIEWS).map(k=>`<button data-v="${k}" aria-current="${k==tab}">${VIEWS[k]()}</button>`).join('');
+ if(D?.nodates){if(tab=='ten')tab='year';yr=NOW}
+ $('tabs').innerHTML=Object.keys(VIEWS).filter(k=>k!='ten'||!D?.nodates).map(k=>`<button data-v="${k}" aria-current="${k==tab}">${VIEWS[k]()}</button>`).join('');
  ({year:vYear,ten:vTen,all:vAll,want:vAll})[tab]();
 }
 const bars=(rows,title,lab,key)=>{const m=Math.max(1,...rows.map(r=>r[1]));return rows.length?`<div style="--lab:${lab}"><h3>${title}</h3>${rows.map(([k,v])=>`<button class="rw" data-f="${key}" data-k="${esc(k)}"><span>${esc(k)}</span><div style="--v:${v/m}">${fmt(v)}</div></button>`).join('')}</div>`:''};
@@ -224,6 +226,7 @@ function feature(l,again){
 const upd=()=>`<p class="note">From ${D.name?esc(D.name)+'’s':'a'} <a href="https://www.goodreads.com/user/show/${D.id}">public Goodreads profile</a>, last updated ${new Date(D.at).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})}.`;
 const spread=(l,r)=>$('fx').innerHTML=`<div class="pg">${l}</div><div class="pg">${r}</div>`;
 function vYear(){
+ if(D.nodates)return vLatest();
  const l=inY(yr),now=yr==NOW?of('currently-reading'):[],f=D.facts[yr]||{},lo=Math.min(...Object.keys(D.facts).filter(y=>D.facts[y].n),NOW);
  $('tools').innerHTML=`<button class="btn step" id="py" aria-label="Previous year"${yr<=lo?' disabled':''}>‹</button><b class="big">${yr}</b><button class="btn step" id="ny" aria-label="Next year"${yr>=NOW?' disabled':''}>›</button>${tog(mode)}`;
  $('case').innerHTML=`<div class="shelf${mode=='covers'?' gap':''}">${now.map((b,i)=>slot(b,i?'':plate('Reading now',''))).join('')}${l.map((b,i)=>slot(b,i?'':plate('Finished in '+yr,''))).join('')||`<p class="empty">No books finished in ${yr} yet. Use the arrows to see an earlier year.</p>`}${GREY()}${NAP()}</div>`;rails();
@@ -232,6 +235,13 @@ function vYear(){
  spread(`<h2>${l.length?`${yr} in books`:`Nothing finished in ${yr} yet`}</h2>${l.length&&pv?`<p class="lead">Compared with ${yr-1}, that is ${diff(l.length,pv,'book')}${f.pages&&p.pages?` ${(l.length>=pv)==(f.pages>=p.pages)?'and':'but'} ${diff(f.pages,p.pages,'page')}`:''}.</p>`:''}
 ${stick([l.length,l.length==1?'book':'books'],[f.pages,'pages'],[avg(l),'average stars'])}${l.length?`<div class="figs">${fig(f.pages/days>=1.5?fmt(Math.round(f.pages/days)):'','pages a day')}${fig(f.avg?fmt(f.avg):'','pages in an average book')}${fig(five||'',five==1?'five-star book':'five-star books')}${fig(l.length>1?new Set(l.map(b=>b.a)).size:'','different authors')}</div>`:''}<div class="feats">${feature(l,again)}</div>${bars([5,4,3,2,1].map(r=>[pl(r,'star'),l.filter(b=>b.r==r).length]).filter(()=>l.length),'Ratings','64px','r')}${upd()}</p>`,
  `${bars(count(l,b=>b.g),'Genres','168px','g')}${pageBars()}<div class="sup">${book(B[f.long],'Longest',f.longp&&pl(f.longp,'page'))}${l.length>1?book(B[f.short],'Shortest',f.shortp&&pl(f.shortp,'page'))+book(B[f.pop],'Most popular',f.popn&&`on ${big(f.popn)} Goodreads shelves`)+book(B[f.rare],'Rarest find',f.raren&&`on only ${big(f.raren)} Goodreads shelves`)+book(B[f.best],'Highest rated by everyone',f.bestn&&`${f.bestn.toFixed(2)} stars on Goodreads`):''}</div>`);
+}
+// a visitor's shelf without reading dates: Goodreads gives the order, but not the years
+function vLatest(){
+ const now=of('currently-reading'),all=of('read'),l=all.slice(0,24);
+ $('tools').innerHTML=tog(mode);
+ $('case').innerHTML=`<div class="shelf${mode=='covers'?' gap':''}">${now.map((b,i)=>slot(b,i?'':plate('Reading now',''))).join('')}${l.map((b,i)=>slot(b,i?'':plate('Latest reads',''))).join('')||'<p class="empty">No finished books on this profile yet.</p>'}${GREY()}${NAP()}</div>`;rails();
+ spread(`<h2>${D.name?esc(D.name)+'’s reading':'Your reading'}</h2>${stick([all.length,all.length==1?'book':'books'],[new Set(all.map(b=>b.a)).size,'authors'],[avg(all),'average stars'])}${bars(count(all,b=>b.a).slice(0,10),'Authors','150px','a')}${upd()}</p>`,`${bars(count(all,b=>b.g).slice(0,12),'Genres','168px','g')}${bars([5,4,3,2,1].map(r=>[pl(r,'star'),all.filter(b=>b.r==r).length]).filter(()=>all.length),'Ratings','64px','r')}<div><h3>See your years too</h3><p>This year, the past ten years and page counts need one more file from Goodreads.</p><p style="margin-top:12px"><button class="btn" data-more>Add your years</button></p></div>`);
 }
 // the two shelf cats sit on the tallest stacks that stay under 60% of the shelf, apart from each other
 function seats(){const P=[...document.querySelectorAll('.pile')],H=P.map(p=>[...p.children].reduce((h,e)=>h+e.offsetHeight,0)),full=Math.max(...H)+52,ok=H.map((h,i)=>i).filter(i=>H[i]<full*.6).sort((a,b)=>H[b]-H[a]||b-a),a=ok[0],b=ok.find(i=>Math.abs(i-a)>1)??ok[1];P[a]?.insertAdjacentHTML('beforeend',greyCat());P[b]?.insertAdjacentHTML('beforeend',napCat())}
@@ -244,7 +254,7 @@ function vTen(){
  spread(`<h2>${inY(best).length?`Ten years in books`:'No dated books yet'}</h2>${inY(best).length?`<p class="lead">${best} was the biggest year, with ${pl(inY(best).length,'book')}.</p>`:''}${stick([all.length,'books'],[tp,'pages'],[avg(all),'average stars'])}<div class="figs">${fig(fmt(new Set(all.map(b=>b.a)).size),'different authors')}${fig(new Set(all.map(b=>b.g).filter(Boolean)).size,'genres')}${fig(all.filter(b=>b.r==5).length||'','five-star books')}</div>${bars(count(all,b=>b.a).slice(0,10),'Authors','150px','a')}${upd()} ${un?`Another ${pl(un,'book')} marked as read ${un==1?'has':'have'} no year on the profile, so ${un==1?'it is':'they are'} only under All books.`:''}</p>`,`${bars(count(all,b=>b.g).slice(0,12),'Genres','168px','g')}${pageBars()}`);
 }
 function vAll(){
- const want=tab=='want',base=of(want?'to-read':'read'),keys=Object.keys(LABEL).filter(k=>!want||!['yr','rating'].includes(k));if(!keys.includes(arr))arr='genre';
+ const want=tab=='want',base=of(want?'to-read':'read'),keys=Object.keys(LABEL).filter(k=>(!want||!['yr','rating'].includes(k))&&(k!='yr'||!D.nodates)&&(k!='genre'||!D.nogenres));if(!keys.includes(arr))arr=keys[0];
  $('tools').innerHTML=`${filt?`<button class="btn" id="chip">${esc(filt.l)} ×</button>`:''}<input id="q" type="search" placeholder="Title or author" aria-label="Search title or author"><select id="arr" aria-label="Arrange">${keys.map(k=>`<option value="${k}"${k==arr?' selected':''}>${LABEL[k]}</option>`).join('')}</select>${tog(mode)}${want?'<button class="btn" id="pick">Let a cat choose</button>':''}`;
  $('q').value=q;$('case').innerHTML='<div class="shelf wall" id="wall"></div>';fill();if(want)new Image().src='cats/wave.webp';
  want?spread(`<h2>What is waiting</h2>${stick([base.length,'books waiting'],[new Set(base.map(b=>b.a)).size,'authors'],[new Set(base.map(b=>b.g).filter(Boolean)).size,'genres'])}${bars(count(base,b=>b.a).slice(0,14),'Authors','150px','a')}${upd()}</p>`,bars(count(base,b=>b.g),'Genres','168px','g')):
@@ -296,7 +306,7 @@ $('tabs').onclick=e=>{const b=e.target.closest('[data-v]');if(b){go(b.dataset.v,
 $('tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='py'||b.id=='ny'){const i=b.id;go('year',{yr:yr+(i=='py'?-1:1)});$(i).focus()}else if(b.id=='chip'){filt=null;draw()}else if(b.id=='pick')choose();else if(b.dataset.m){const m=b.dataset.m;if(tab=='ten'){tmode=m;store.set('shelfTen',m)}else{mode=m;store.set('shelfMode',m)}if($('q')){const k=q;draw();$('q').value=k}else draw();$('tools').querySelector(`[data-m=${m}]`).focus()}};
 $('tools').oninput=e=>{if(e.target.id=='q'){q=e.target.value;fill()}};$('tools').onchange=e=>{if(e.target.id=='arr'){arr=e.target.value;fill()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b&&!b.closest('dialog'))return openBook(B[b.dataset.n]);const y=e.target.closest('[data-y]');if(y){go('year',{yr:+y.dataset.y});scrollTo({top:0,behavior:calm?'auto':'smooth'});return}
- const r=e.target.closest('.rw');if(r){const k=r.dataset.k,t=r.dataset.f,y=tab=='year'?yr:0,ten=tab=='ten';if(t=='y'){go('year',{yr:+k});scrollTo({top:0,behavior:calm?'auto':'smooth'});return}go(tab=='want'?'want':'all',{filt:{l:k+(y?' in '+y:ten?' since '+(NOW-9):''),f:b=>(t=='g'?b.g==k:t=='a'?b.a==k:b.r==parseInt(k))&&(!y||b.y.includes(y))&&(!ten||b.y.some(v=>v>=NOW-9))}});$('tabs').scrollIntoView({behavior:calm?'auto':'smooth'})}});
+ const r=e.target.closest('.rw');if(r){const k=r.dataset.k,t=r.dataset.f,y=tab=='year'&&!D.nodates?yr:0,ten=tab=='ten';if(t=='y'){go('year',{yr:+k});scrollTo({top:0,behavior:calm?'auto':'smooth'});return}go(tab=='want'?'want':'all',{filt:{l:k+(y?' in '+y:ten?' since '+(NOW-9):''),f:b=>(t=='g'?b.g==k:t=='a'?b.a==k:b.r==parseInt(k))&&(!y||b.y.includes(y))&&(!ten||b.y.some(v=>v>=NOW-9))}});$('tabs').scrollIntoView({behavior:calm?'auto':'smooth'})}});
 document.addEventListener('pointerover',e=>{const c=e.target.closest?.('.nap');if(c)peek(c)});
 $('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};addEventListener('hashchange',()=>{route();if(D)draw()});
 async function start(d){
@@ -304,9 +314,72 @@ async function start(d){
  try{P=await(await fetch('data/profiles.json',{cache:'no-cache'})).json();
   const[w,at]=(store.get('shelfWanted')||'').split(' '),has=i=>P.some(p=>p.id==i);let id=has(store.get('shelfProfile'))?store.get('shelfProfile'):P[0].id;
   if(w&&has(w)){id=w;store.set('shelfWanted',null)}else if(w){if(Date.now()-at<18e5)say('Claude is still reading the profile you asked for. This page reloads when it is ready.');else{store.set('shelfWanted',null);say('The last profile you asked for did not load. It may be private.')}}
-  const k=q;await use(id);fresh();if(k&&$('q')){q=k;$('q').value=k;fill()}}
+  const k=q;await boot();if(k&&$('q')){q=k;$('q').value=k;fill()}}
  catch{$('case').innerHTML='<div class="shelf"><p class="empty">The books did not load. Reload the page to try again.</p></div>'}
 }
+// --- visitors' own shelves, on the public website only. sync/github.py puts this file into the page.
+// The visitor's browser asks Goodreads' public shelf widget for the books. The answer stays in that browser.
+const HOME='44118652',ME='Shivani',GR='https://www.goodreads.com',WAIT=2e4;
+// The widget is a script, so it runs in a sandboxed frame that can only hand its text back.
+function widget(user,shelf,sort,order){return new Promise((ok,no)=>{
+ const f=document.createElement('iframe'),w=1e9+Math.floor(Math.random()*1e9),u=`${GR}/review/custom_widget/${user}.x?`+new URLSearchParams({cover_size:'medium',num_books:100,order,shelf,show_author:1,show_cover:1,show_rating:1,show_title:1,sort,widget_id:w});
+ const end=(g,v)=>{clearTimeout(t);removeEventListener('message',hear);f.remove();g(v)},hear=e=>{if(e.source!==f.contentWindow)return;typeof e.data=='string'&&e.data?end(ok,e.data):end(no,Error('blocked'))},t=setTimeout(()=>end(no,Error('slow')),WAIT);
+ addEventListener('message',hear);f.hidden=true;f.setAttribute('sandbox','allow-scripts');f.title='Goodreads';
+ f.srcdoc=`<script>document.getElementById=()=>({set innerHTML(v){parent.postMessage(String(v),'*')}});<\/script><script src="${u.replace(/&/g,'&amp;')}" onerror="parent.postMessage('','*')"><\/script>`;document.body.append(f)})}
+const tidy=s=>(s||'').replace(/\s+/g,' ').trim();
+function read(html,shelf){const d=new DOMParser().parseFromString(html,'text/html'),books=[...d.querySelectorAll('[class^="gr_custom_each_container"]')].map(e=>{
+  const a=[...e.querySelectorAll('a[title]')][0],img=e.querySelector('a img')?.getAttribute('src')||'',m=img.match(/^https:\/\/i\.gr-assets\.com\/[\w./:%-]*\/books\/\d+[a-z]\/(\d+)\.[\w.]*$/),link=e.querySelector('[class^="gr_custom_title"] a');
+  return{rv:(link?.getAttribute('href')||'').match(/review\/show\/(\d+)/)?.[1]||'',i:m?.[1]||'',t:tidy(a?.title||link?.textContent),a:tidy(e.querySelector('[class^="gr_custom_author"] a')?.textContent),s:shelf,r:e.querySelectorAll('img[src*="star_active"]').length,u:m?img.replace(/\._S[XY]\d+_/,'._SY300_'):''}}).filter(b=>b.t);
+ return{books,ok:!!d.querySelector('[class^="gr_custom_container"]'),name:tidy((d.querySelector('noscript')?.textContent||'').match(/ratings with (.*?),\s*and even join/s)?.[1])}}
+async function shelfOf(user,shelf,tell){
+ const one=async(s,o)=>{for(let i=0;;i++)try{return read(await widget(user,shelf,s,o),shelf)}catch(e){if(i||e.message=='blocked')throw e;await new Promise(r=>setTimeout(r,1500))}};
+ const first=await one(shelf=='read'?'date_read':'date_added','d'),seen=new Map(first.books.map(b=>[b.rv||b.t,b]));
+ if(first.books.length>=100){const jobs=['date_added','title','author','rating','num_pages','avg_rating','year_pub','date_read'].flatMap(s=>[[s,'a'],[s,'d']]).filter(j=>shelf!='read'||j.join()!='date_read,d');
+  let dry=0;await Promise.all([0,1].map(async()=>{for(let j;dry<5&&(j=jobs.shift());){const was=seen.size;try{(await one(...j)).books.forEach(b=>{const k=b.rv||b.t;seen.has(k)||seen.set(k,b)});dry=seen.size>was?0:dry+1}catch{}tell(seen.size)}}))}
+ return{...first,books:[...seen.values()],part:seen.size>300}}
+// genres: the ones already worked out for Shivani's books, and authors who only ever write one kind
+let known;
+async function genres(books){known??=(async()=>{const d=await(await fetch(`data/${HOME}.json`)).json(),id={},au={};d.books.forEach(b=>{if(!b.g)return;if(b.i)id[b.i]=b.g;id[b.t+'|'+b.a]=b.g;au[b.a]=au[b.a]&&au[b.a]!=b.g?'-':b.g});return{id,au}})();
+ const{id,au}=await known;books.forEach(b=>{const g=id[b.i]||id[b.t+'|'+b.a]||au[b.a];b.g=g&&g!='-'?g:''});return books.filter(b=>b.g).length<books.length*.6}
+// years and page counts, from the file that Goodreads' Export Library makes
+function csv(s){const R=[];let r=[],c='',q=false;for(let i=0;i<s.length;i++){const x=s[i];if(q){if(x=='"'){if(s[i+1]=='"'){c+='"';i++}else q=false}else c+=x}else if(x=='"')q=true;else if(x==','){r.push(c);c=''}else if(x=='\n'||x=='\r'){if(x=='\r'&&s[i+1]=='\n')i++;r.push(c);c='';if(r.length>1)R.push(r);r=[]}else c+=x}r.push(c);if(r.length>1)R.push(r);return R}
+function library(text){const[h,...R]=csv(text.replace(/^\uFEFF/,'')),at=n=>h.indexOf(n);if(!h||at('Book Id')<0||at('Exclusive Shelf')<0||at('Date Read')<0)return null;
+ return R.map(r=>({i:(r[at('Book Id')]||'').replace(/\D/g,''),t:tidy(r[at('Title')]),a:tidy(r[at('Author')]),r:+r[at('My Rating')]||0,s:r[at('Exclusive Shelf')],p:+r[at('Number of Pages')]||0,v:+r[at('Average Rating')]||0,d:(r[at('Date Read')]||'').replace(/\D/g,'').slice(0,8)})).filter(b=>b.t)}
+function addYears(g,rows){const by=new Map(g.books.filter(b=>b.i).map(b=>[b.i,b])),nt=b=>(b.t+b.a).toLowerCase().replace(/[^\p{L}\p{N}]/gu,''),bt=new Map(g.books.map(b=>[nt(b),b]));
+ rows.forEach(x=>{let b=by.get(x.i)||bt.get(nt(x));if(!b){if(!['read','currently-reading','to-read'].includes(x.s))return;b={i:x.i,t:x.t,a:x.a,s:x.s,r:x.r,u:''};g.books.push(b)}b.p=x.p;b.v=x.v;b.d=x.d;b.y=b.s=='read'&&x.d.length>=4?[+x.d.slice(0,4)]:[]});
+ const o={read:0};g.books=g.books.map((b,n)=>[b,n]).sort(([a,m],[b,n])=>a.s=='read'&&b.s=='read'?(b.d||'').localeCompare(a.d||'')||m-n:(a.s in o?0:1)-(b.s in o?0:1)||m-n).map(x=>x[0]);
+ g.facts={};for(let y=NOW-9;y<=NOW;y++){const l=g.books.map((b,n)=>({...b,n})).filter(b=>b.y?.includes(y)),w=l.filter(b=>b.p).sort((a,b)=>a.p-b.p),v=l.filter(b=>b.v).sort((a,b)=>b.v-a.v)[0],f=g.facts[y]={n:l.length};
+  if(w.length){f.pages=w.reduce((s,b)=>s+b.p,0);f.avg=Math.round(f.pages/w.length);f.short=w[0].n;f.shortp=w[0].p;f.long=w.at(-1).n;f.longp=w.at(-1).p}if(v){f.best=v.n;f.bestn=v.v}}
+ g.nodates=!g.books.some(b=>b.y?.some(y=>y>NOW-10))}
+// showing, keeping and leaving a visitor's shelf
+const keep=g=>{store.set('guestShelf',JSON.stringify(g))},parse=k=>{try{return JSON.parse(store.get(k)||'null')}catch{return null}};
+function showGuest(g){D=g;B=g.books.map((b,n)=>({t:'',a:'',g:'',...b,y:b.y||[],r:+b.r||0,n,k:hash(b.t+b.a)}));filt=null;q='';document.title=`${g.name?g.name+'’s':'My'} virtual bookshelf`;$('rf').hidden=!g.id;$('hm').hidden=false;draw();dye(g)}
+// spines take their colour from the cover
+async function dye(g){const l=B.filter(b=>b.u&&!b.h);let n=0;const c=document.createElement('canvas');c.width=16;c.height=24;const x=c.getContext('2d',{willReadFrequently:true});
+ await Promise.all([...Array(6)].map(async()=>{for(let b;D==g&&(b=l.shift());)try{const i=new Image;i.crossOrigin='anonymous';i.src=b.u.replace('_SY300_','_SY75_');await i.decode();x.drawImage(i,0,0,16,24);const p=x.getImageData(0,0,16,24).data,H={};
+  for(let j=0;j<p.length;j+=4){const k=(p[j]>>5)*64+(p[j+1]>>5)*8+(p[j+2]>>5),h=H[k]??=[0,0,0,0];h[0]++;h[1]+=p[j];h[2]+=p[j+1];h[3]+=p[j+2]}
+  const[,r,q,s]=Object.values(H).map(([m,r,q,s])=>{r/=m;q/=m;s/=m;const M=Math.max(r,q,s),d=M-Math.min(r,q,s);return[m*(.35+d/255*1.6)*(M>235&&d<25?.4:1),r,q,s]}).sort((a,b)=>b[0]-a[0])[0];
+  b.h=g.books[b.n].h='#'+[r,q,s].map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');n++;document.querySelectorAll(`#case [data-n="${b.n}"]`).forEach(e=>{e.style.setProperty('--c',col(b));e.style.setProperty('--k',ink(b));if(e.matches('.txt'))e.style.color=ink(b)})}catch{}}));if(n&&D==g)keep(g)}
+document.addEventListener('error',e=>{if(e.target.matches?.('.cv img'))e.target.remove()},true);
+let busy=false;
+async function visit(id,quiet){if(busy)return;busy=true;$('rf').disabled=true;const say2=t=>quiet||say(t);say2('Asking Goodreads for those shelves…');
+ try{const tell=n=>say2(`Reading the shelves… ${fmt(n)} books so far.`),none={books:[],name:''},rd=await shelfOf(id,'read',tell),[now,want]=await Promise.all(['currently-reading','to-read'].map(s=>shelfOf(id,s,()=>{}).catch(()=>none)));
+  const books=[...rd.books,...now.books,...want.books];if(!rd.ok||!books.length)return say2('Goodreads did not share any books for that profile. It may be private, empty or mistyped. The file from Export Library works too.');
+  const old=parse('guestShelf'),hue=old?.id==id?new Map(old.books.map(b=>[b.rv||b.i,b.h])):new Map;books.forEach(b=>{const h=hue.get(b.rv||b.i);if(h)b.h=h});
+  const g={id,name:rd.name||now.name||want.name,at:Date.now(),facts:{},nodates:true,part:rd.part||want.part,books},rows=parse('guestYears');if(rows&&old&&(old.id==id||!old.id))addYears(g,rows);else store.set('guestYears',null);
+  g.nogenres=await genres(g.books);keep(g);store.set('shelfProfile','guest');if(!quiet){tab='year';yr=NOW;arr='genre'}showGuest(g);if(!quiet){box(false);say(g.part?`Here is ${g.name||'your'}${g.name?'’s':''} shelf. Goodreads only hands out big shelves in pieces, so a few books may be missing.`:'')}}
+ catch(e){say2('Goodreads did not answer. An ad or tracker blocker may be stopping it, or Goodreads may be busy. Try again in a moment.')}
+ finally{busy=false;$('rf').disabled=false}}
+$('cp').insertAdjacentHTML('afterend',`<button id="hm" hidden>Back to ${ME}’s shelf</button>`);
+$('hm').onclick=()=>{['guestShelf','guestYears','shelfProfile'].forEach(k=>store.set(k,null));say('');box(false);tab='year';yr=NOW;arr='genre';$('rf').hidden=$('hm').hidden=true;use(HOME).then(()=>{document.title=`${ME}’s virtual bookshelf`}).catch(()=>location.reload())};
+$('rf').onclick=async()=>{if(D.id){await visit(D.id);}};
+$('load').insertAdjacentHTML('beforeend',`<p class="note">Your shelf shows only in this browser. Your Goodreads profile has to be public.</p><div id="more"><label for="csv">Optional: add your years and page counts</label><p class="note">On a computer, open <a href="${GR}/review/import" target="_blank" rel="noopener">Goodreads’ Export Library</a>, press Export Library, then choose the file it makes. The file never leaves your browser.</p><input id="csv" type="file" accept=".csv,text/csv"></div>`);
+$('load').onsubmit=e=>{e.preventDefault();const v=$('link').value.trim(),m=v.match(/goodreads\.com\/(?:[a-z]{2}\/)?(?:user\/show|review\/list|user\/year_in_books\/\d+)\/(\d{1,12})/i)||v.match(/^(\d{1,12})$/);
+ if(!m)return say('Paste a link like https://www.goodreads.com/user/show/12345. You find it on your Goodreads profile page.');if(m[1]==HOME)return $('hm').onclick();visit(m[1])};
+$('csv').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let rows;try{rows=library(await f.text())}catch{}if(!rows?.length)return say('That does not look like the file from Goodreads’ Export Library. It is usually called goodreads_library_export.csv.');
+ const g=store.get('shelfProfile')!='guest'?{id:'',name:'',at:Date.now(),facts:{},books:[]}:structuredClone(D);addYears(g,rows);g.nogenres=await genres(g.books);store.set('guestYears',JSON.stringify(rows));keep(g);store.set('shelfProfile','guest');tab='year';yr=NOW;box(false);showGuest(g);say(g.nodates?'That file has no reading dates from the past ten years, so the years stay hidden.':g.id?'Your years and page counts are in.':'Your books are in. Paste your profile link under Change profile to add the covers.')};
+document.addEventListener('click',e=>{if(e.target.closest('[data-more]')){box(true);$('load').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});$('csv').focus({preventScroll:true})}});
+async function boot(){const g=store.get('shelfProfile')=='guest'&&parse('guestShelf');if(!g?.books?.length)return use(HOME);showGuest(g);if(g.id&&Date.now()-g.at>864e5)visit(g.id,true)}
 window.claude?.hot?.snapshot?.(()=>({tab,yr,q,arr,link:$('link').value}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
