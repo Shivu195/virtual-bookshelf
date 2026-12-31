@@ -10,13 +10,22 @@ Goodreads doesn't share reading dates or page counts that way. To see your years
 
 ## What's in here
 
-Built with **HTML**, **CSS** and **JavaScript**, with no frameworks. A **Python** script, kept outside this project, refreshes the book list from Goodreads each night.
+Built with **HTML**, **CSS** and **JavaScript**, with no frameworks. A **Python** script refreshes the book list from Goodreads each night.
 
 - `index.html` is the page itself.
 - `css/style.css` is how everything looks.
 - `js/` is how everything works, one file per job: `books.js`, `cats.js`, `views.js` (the four tabs and the journal), `choose.js` (Moh picks a book), `profile.js` and `visitor.js` (loading a shelf), with `base.js` first and `start.js` last.
 - `data/` holds the book list, and `covers/` the cover images.
 - `cats/`, `wood/` and `pictures/` hold the artwork.
+- `scripts/load.py` reads a public Goodreads profile and writes the files in `data/` and `covers/`. `scripts/genres.json` holds the genres, which Goodreads doesn't share.
+
+The script needs Python 3 and the Pillow package. It uses no password or Goodreads key, and only reads public pages:
+
+```
+python3 scripts/load.py 44118652
+```
+
+The nightly run happens outside GitHub.
 
 ## All rights reserved
 
