@@ -10,7 +10,7 @@ It writes data/<id>.json, data/profiles.json and images/covers/<id>-N.webp. Genr
 --touch    save the new time even when nothing changed
 """
 
-import sys, re, json, html, random, time, os, io, subprocess, urllib.request, urllib.parse
+import sys, re, json, html, random, time, os, io, subprocess, urllib.error, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 try:
@@ -126,7 +126,13 @@ def shelf(name):
 
 
 def year(y):
-    s = http(f'{G}/user/year_in_books/{y}/{user}')
+    try:
+        s = http(f'{G}/user/year_in_books/{y}/{user}')
+    except urllib.error.HTTPError as e:
+        # Goodreads makes the page for a new year some time after January 1
+        if e.code == 404 and y == time.localtime().tm_year:
+            return y, dict(books={}, n=0, name='')
+        raise
     name = re.search(r'<title>\s*(.*?)[’\'](?:s)? Year in Books', s, re.S)
     books = {}
     for i, alt, src in re.findall(
@@ -213,14 +219,23 @@ for y, d in raw['years'].items():
             if d.get(k) == i:
                 f[k] = books.index(b)
     facts[y] = f
-# Goodreads' year page lags behind the shelf. The shelf comes newest first, so an undated book listed above one read this year was also read this year.
+# Goodreads' year page lags behind the shelf. The shelf comes newest first, so an undated book listed above one read
+# this year was also read this year. Before this year has any dated book, the undated ones above last year's newest count,
+# and a book keeps the year it was given the first time it was seen.
 now_ = time.localtime(raw['at'] / 1000).tm_year
+old_file = f'{SITE}/data/{user}.json'
+old = (
+    {b.get('i'): b.get('y', []) for b in json.load(open(old_file))['books']}
+    if os.path.exists(old_file)
+    else {}
+)
 top = [b for b in books if b['s'] == 'read'][:100]
 known = [n for n, b in enumerate(top) if now_ in b['y']]
-for b in top[: known[-1]] if known else []:
+last = [n for n, b in enumerate(top) if now_ - 1 in b['y']]
+for b in top[: known[-1]] if known else top[: last[0]] if last else []:
     if not b['y']:
-        b['y'].append(now_)
-        print('READ THIS YEAR, not on the year page yet:', b['t'])
+        b['y'].append(max(b.get('i') and old.get(b['i']) or [now_]))
+        print('NOT ON A YEAR PAGE YET:', b['t'], b['y'])
 # covers, packed into sheets
 TH, SW, SH = 264, 1800, 8 * 264
 
